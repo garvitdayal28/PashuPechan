@@ -22,7 +22,9 @@ const Card = ({
           <h3 className="text-base sm:text-lg font-bold m-0">{title}</h3>
         </div>
       )}
-      <div className={`${compact ? "p-2 sm:p-4" : "p-3 sm:p-6"}`}>{children}</div>
+      <div className={`${compact ? "p-2 sm:p-4" : "p-3 sm:p-6"}`}>
+        {children}
+      </div>
     </div>
   );
 };

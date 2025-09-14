@@ -138,7 +138,9 @@ const BreedInfoModal = ({ isOpen, onClose, breedData, imageUrl }) => {
               <h4 className="text-[#3A6A3B] font-medium mb-1">
                 Additional Information:
               </h4>
-              <p className="text-gray-700 text-sm">{breedData.additionalInfo}</p>
+              <p className="text-gray-700 text-sm">
+                {breedData.additionalInfo}
+              </p>
             </div>
           )}
         </div>
