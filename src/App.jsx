@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -21,17 +21,36 @@ import Header from "./reusableComponents/Header";
 // Hooks
 // removed useAuth import (file not present)
 
+// Component to scroll to top on route change
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 const AppContent = () => {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
+  const isAuthPage =
+    location.pathname === "/login" || location.pathname === "/register";
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans text-gray-800">
+      <ScrollToTop />
       <Toaster position="top-right" />
 
-      <Header />
+      {/* Only show header if not on auth pages */}
+      {!isAuthPage && <Header />}
 
-      <main className={`max-w-screen-2xl mx-auto ${!isHomePage ? "p-8" : ""}`}>
+      <main
+        className={`max-w-screen-2xl mx-auto ${
+          !isHomePage && !isAuthPage ? "p-8" : ""
+        }`}
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<LoginPage />} />

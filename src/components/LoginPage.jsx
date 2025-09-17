@@ -56,26 +56,27 @@ const LoginPage = () => {
   };
   return (
     <div
-      className="flex justify-center items-center min-h-screen bg-gradient-to-br from-green-50 to-gray-100"
+      className="flex justify-center items-center min-h-screen bg-gradient-to-br from-gray-50 to-gray-100"
       style={{
         backgroundImage:
           "url('https://www.transparenttextures.com/patterns/natural-paper.png')",
       }}
     >
       <div className="bg-white p-10 rounded-xl shadow-[0_20px_50px_rgba(8,_112,_84,_0.1)] w-full max-w-md text-center border border-gray-100">
-        <div className="mb-4">
+        <div className="mb-6">
           <img
-            src="./src/assets/images/main_logo.png"
-            alt="logo"
-            className="max-w-[180px] mx-auto mb-3"
+            src="/src/assets/images/main_logo.png"
+            alt="Pashu Pehchan Logo"
+            className="max-w-[150px] mx-auto mb-3"
           />
+          <div className="text-center">
+            <span className="text-2xl font-bold text-[#3A6A3B]">पशु</span>
+            <span className="text-xl text-amber-600 ml-1">Pehchan</span>
+          </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-[#3A6A3B] mb-2 relative">
-          Welcome Back
-          <span className="block h-1 w-16 bg-[#3A6A3B] mt-2 mx-auto rounded-full"></span>
-        </h2>
-        <p className="text-gray-600 mb-6 text-sm">
+        <h2 className="text-2xl font-bold text-[#3A6A3B] mb-2">Welcome Back</h2>
+        <p className="text-gray-600 mb-8 text-sm">
           Please enter your details to sign in.
         </p>
 
@@ -83,7 +84,7 @@ const LoginPage = () => {
           <div className="mb-4">
             <label
               htmlFor="email"
-              className="block font-medium mb-1.5 text-gray-700 text-sm"
+              className="block font-medium mb-2 text-gray-700 text-sm"
             >
               Email
             </label>
@@ -96,7 +97,7 @@ const LoginPage = () => {
                 onChange={handleChange}
                 placeholder="Enter your email"
                 required
-                className={`w-full p-2.5 pl-3 border ${
+                className={`w-full p-3 border ${
                   errors.email ? "border-red-500" : "border-gray-300"
                 } rounded-lg text-sm transition-all duration-300 ease-in-out hover:border-[#3A6A3B]/50 focus:outline-none focus:ring-2 focus:ring-[#3A6A3B]/30 focus:border-[#3A6A3B] bg-white shadow-sm`}
               />
@@ -108,7 +109,7 @@ const LoginPage = () => {
           <div className="mb-4">
             <label
               htmlFor="password"
-              className="block font-medium mb-1.5 text-gray-700 text-sm"
+              className="block font-medium mb-2 text-gray-700 text-sm"
             >
               Password
             </label>
@@ -121,7 +122,7 @@ const LoginPage = () => {
                 onChange={handleChange}
                 placeholder="Enter your password"
                 required
-                className={`w-full p-2.5 pl-3 pr-10 border ${
+                className={`w-full p-3 pr-10 border ${
                   errors.password ? "border-red-500" : "border-gray-300"
                 } rounded-lg text-sm transition-all duration-300 ease-in-out hover:border-[#3A6A3B]/50 focus:outline-none focus:ring-2 focus:ring-[#3A6A3B]/30 focus:border-[#3A6A3B] bg-white shadow-sm`}
               />
@@ -139,7 +140,7 @@ const LoginPage = () => {
           </div>
           <button
             type="button"
-            className="block ml-auto text-right mb-5 text-sm text-[#3A6A3B] hover:text-green-800 transition-colors hover:underline"
+            className="block ml-auto text-right mb-6 text-sm text-[#3A6A3B] hover:text-green-800 transition-colors hover:underline"
           >
             Forgot Password?
           </button>
@@ -153,16 +154,15 @@ const LoginPage = () => {
 
         <div className="mt-6">
           <p className="text-gray-600 text-sm">
-            Don't have an account?
+            Don't have an account?{" "}
             <button
               type="button"
-              className="text-[#3A6A3B] font-bold hover:text-green-800 transition-colors ml-1 text-sm hover:underline"
+              className="text-[#3A6A3B] font-semibold hover:text-green-800 transition-colors hover:underline"
               onClick={() => navigate("/register")}
             >
               Sign Up
             </button>
           </p>
-          
         </div>
       </div>
     </div>
