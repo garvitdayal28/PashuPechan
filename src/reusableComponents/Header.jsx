@@ -7,6 +7,7 @@ import {
   FaCog,
   FaSignOutAlt,
   FaBars,
+  FaTachometerAlt,
 } from "react-icons/fa";
 import MobileMenu from "./MobileMenu";
 
@@ -15,7 +16,8 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { path: "/dashboard", label: "Dashboard", icon: FaHome },
+    { path: "/", label: "Home", icon: FaHome },
+    { path: "/dashboard", label: "Dashboard", icon: FaTachometerAlt },
     { path: "/history", label: "History", icon: FaHistory },
     { path: "/analysis", label: "Analysis", icon: FaChartBar },
     { path: "/settings", label: "Settings", icon: FaCog },
@@ -28,7 +30,7 @@ const Header = () => {
   return (
     <>
       <header className="flex justify-between items-center px-4 sm:px-8 py-4 bg-white shadow-md">
-        <div className="flex items-center space-x-3">
+        <Link to="/" className="flex items-center space-x-3">
           <img
             src="/src/assets/images/main_logo.png"
             alt="PashuMitra Logo"
@@ -37,7 +39,7 @@ const Header = () => {
           <span className="text-xl font-bold text-[#3A6A3B] hidden sm:inline">
             PashuPechan
           </span>
-        </div>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:block">
