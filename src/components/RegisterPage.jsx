@@ -78,10 +78,7 @@ const RegisterPage = () => {
             alt="Pashu Pehchan Logo"
             className="max-w-[150px] mx-auto mb-3"
           />
-          <div className="text-center">
-            <span className="text-2xl font-bold text-[#3A6A3B]">पशु</span>
-            <span className="text-xl text-amber-600 ml-1">Pehchan</span>
-          </div>
+          
         </div>
 
         <h2 className="text-2xl font-bold text-[#3A6A3B] mb-2">
